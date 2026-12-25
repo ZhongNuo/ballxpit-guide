@@ -43,7 +43,7 @@ td.x{background:#9b7264}td.d{background:#4b3430}th.x{box-shadow:inset 0 0 0 3px 
 #f>p{max-width:760px;margin:20px auto;text-align:center}
 .fu{max-width:900px;margin:0 auto 20px;padding:18px 24px 22px;background:var(--tile);color:var(--txt);border:1px solid var(--line)}
 .fu h2{margin:0;text-align:left;color:var(--gold)}.fu>p{margin:8px 0 18px}.fu .g{align-items:center;gap:20px 32px}.fu .g .t{align-self:flex-start}.fu .ic{background:#2b2425}.fu .ic.red{background:var(--red)}.fu .mul{font-size:32px;color:var(--gold)}.fu .g+small{display:block;margin-top:16px}.fu small a{color:var(--gold)}
-#f ul{max-width:900px;margin:0 auto;padding-left:22px}
+#f h3{max-width:900px;margin:26px auto 10px;font-size:18px}#f ul{max-width:900px;margin:0 auto;padding-left:22px}
 /* 大图 */
 #v{height:calc(100vh - var(--bar));margin:0 -24px -48px;display:flex;flex-direction:column}#vb{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;align-items:center}#vb button{background:var(--tile);color:var(--txt);padding:4px 12px;border:1px solid var(--tile)}#vb button:hover,#vb [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}#vb .sp{flex:1}
 #vw{flex:1;overflow:hidden;position:relative;background:#141011;cursor:grab;touch-action:none}#vw.drag{cursor:grabbing}#vi{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
@@ -71,7 +71,7 @@ function ic(g,cls=''){const n=g.length;return `<div class="ic ${cls} ${g.every(k
 return `<button data-k="${k}" style="${s}" title="${nm(k)}${n>1?t.any[0]+g.map(nm).join(t.or)+t.any[1]:''}" aria-label="${nm(k)}">${img(k)}</button>`}).join('')+(n==2?'<i style="background:linear-gradient(to top left,transparent calc(50% - 1px),#b5663f calc(50% - 1px),#b5663f calc(50% + 1px),transparent calc(50% + 1px))"></i>':'')+'</div>'}
 function tree(k,r,name=1){return `<div class="t">${name?`<span>${nm(k)}</span>`:''}<div class="top">${ic([k])}</div><div class="row">`+r.map(g=>{const s=g.flatMap(x=>O[x].r.length?O[x].r[0]:[]);return `<div>${ic(g)}${s.length?`<div class="sub">${s.map(x=>ic(x)).join('')}</div>`:''}</div>`}).join('')+'</div></div>'}
 const trees=(z,f=()=>1)=>K.filter(k=>O[k].t==z&&f(k)).flatMap(k=>O[k].r.map(r=>tree(k,r))).join('');
-const W='https://ballxpit.wiki.gg/wiki/',SRC={re:['Wiki',W+'Reaper'],fl:['Wiki',W+'Flash'],st:['Steam',"https://steamcommunity.com/app/2062430/discussions/0/666096879249237581/"],pc:['PCGamesN',"https://www.pcgamesn.com/ball-x-pit/evolutions-tier-list"]};
+const W='https://ballxpit.wiki.gg/wiki/',SRC={re:['Wiki',W+'Reaper'],fl:['Wiki',W+'Flash'],st:['Steam',"https://steamcommunity.com/app/2062430/discussions/0/666096879249237581/"],s2:['Steam',"https://steamcommunity.com/app/2062430/discussions/0/595163936630964643/"],pc:['PCGamesN',"https://www.pcgamesn.com/ball-x-pit/evolutions-tier-list"]};
 // 强力融合：[球, 球, 基础球数量, 来源, 中文说明, 英文说明]
 const FU=[
 ['reaper','flash',6,'fl','闪光每次触发都会打到全场，每个敌人各判定一次死神的秒杀，Boss 也可能被秒。Wiki 称它是闪光的最佳搭配，缺点是难凑。','Every Flash hits the whole screen and rolls the Reaper kill on each enemy, bosses included. The wiki calls it the best Flash combo, but it is hard to build.'],
@@ -80,13 +80,28 @@ const FU=[
 ['hemorrhage','flash',4,'fl','给全场叠流血，叠满后按当前生命值扣血，适合打 Boss。','Stacks bleed on the whole screen, then removes a share of current health. Good against bosses.'],
 ['black-hole','nuclear-bomb',6,'st','有玩家说每发都能清屏，Boss 几秒就死。','One player reports that every shot clears the screen and bosses die in seconds.'],
 ['holy-laser','maggot',4,'pc','敌人死后分裂出的迷你弹珠也带激光，越打越多。','The baby balls that burst out of dead enemies carry the laser too, so it keeps multiplying.']];
-const FT={zh:{i:'思路：一颗能打到全屏的球，配一颗命中就触发强效果的球。点图标看详细说明。',n:n=>`共需 ${n} 颗基础球`,s:'来源：',h:'替换与规则',l:['闪烁（光明 × 黑暗）可以代替闪光去配蔓延或血流如注。它每 1.4 秒自动打一次全屏，不用先命中敌人。','死神 × 闪烁按同样的原理应该也行，但这是推测，没有查到实测。','两颗球都要 3 级才能融合，每颗球一局只能融合一次。','能直接合成新球的两颗球不能融合，只能进化。','以上组合整理自 Wiki 和玩家经验，没有逐个实测，强度可能随版本变化。']},
-en:{i:'The idea: pair a ball that hits the whole screen with one that has a strong on-hit effect. Click an icon for details.',n:n=>`${n} base balls in total`,s:'Source: ',h:'Substitutes and rules',l:['Flicker (Light × Dark) can replace Flash with Overgrowth or Hemorrhage. It hits the whole screen every 1.4 seconds without needing a hit first.','Reaper × Flicker should work the same way, but that is a guess. No test was found.','Both balls must be level 3, and each ball can be fused only once per run.','Two balls that evolve into a new ball cannot be fused, only evolved.','Collected from the wiki and player reports, not tested one by one. Strength may change between versions.']}};
+// 更多好玩的：按玩法分组，格式同上，来源为空表示推测
+const FM=[['满屏爆炸','Explosions everywhere',[
+['cell','bomb',3,'st','炸弹会自己复制，只要 3 颗球就能成型，最容易凑。','The bomb clones itself. Only 3 base balls, the easiest one to build.'],
+['spider-queen','bomb',4,'s2','不断生出巢囊，分裂出的迷你弹珠也带爆炸。','Keeps spawning egg sacs, and the baby balls explode too.'],
+['maggot','nuclear-bomb',5,'s2','敌人死后爆出更多核弹，好几位玩家推荐。','Dead enemies burst into more nukes. Recommended by several players.'],
+['mosquito-swarm','nuclear-bomb',5,'st','蚊子追着敌人炸。有玩家说换成蚊王效果会差很多。','Mosquitoes chase enemies and explode. One player found Mosquito King much weaker here.']]],
+['激光秒杀','One-shot lasers',[
+['holy-laser','black-hole',5,'s2','有玩家说激光扫到的敌人全部一击必杀。','One player reports that everything the laser touches dies in one shot.'],
+['holy-laser','nuclear-bomb',5,'s2','同一位玩家说，效果和配黑洞一样。','The same player reports the same result as with Black Hole.']]],
+['穿透流','Pass-through',[
+['ghost','inferno',3,'s2','范围球不再被弹开，而是穿过敌群，一路烧过去。','The area ball stops bouncing off and burns its way through the crowd.'],
+['ghost','overgrowth',3,'s2','穿过敌群，一路叠蔓延再引爆。','Passes through the crowd, stacking and detonating Overgrowth on the way.']]],
+['还没人验证，可以自己试','Untested ideas',[
+['tumor','flash',5,'','肿瘤会让普通敌人 40 秒后死亡。如果闪光能把它传给全场，就等于给所有小怪倒计时。','Tumor kills non-boss enemies after 40 seconds. If Flash spreads it, every normal enemy gets a countdown.']]]];
+const FT={zh:{g:'推测，没有查到实测',m:'更多好玩的组合',i:'思路：一颗能打到全屏的球，配一颗命中就触发强效果的球。点图标看详细说明。',n:n=>`共需 ${n} 颗基础球`,s:'来源：',h:'替换与规则',l:['闪烁（光明 × 黑暗）可以代替闪光去配蔓延或血流如注。它每 1.4 秒自动打一次全屏，不用先命中敌人。','死神 × 闪烁按同样的原理应该也行，但这是推测，没有查到实测。','两颗球都要 3 级才能融合，每颗球一局只能融合一次。','能直接合成新球的两颗球不能融合，只能进化。','闪烁 × 黑洞可能没用：有玩家试过，说完全没有效果。','以上组合整理自 Wiki 和玩家经验，没有逐个实测，强度可能随版本变化。']},
+en:{g:'a guess, no test found',m:'More fun combos',i:'The idea: pair a ball that hits the whole screen with one that has a strong on-hit effect. Click an icon for details.',n:n=>`${n} base balls in total`,s:'Source: ',h:'Substitutes and rules',l:['Flicker (Light × Dark) can replace Flash with Overgrowth or Hemorrhage. It hits the whole screen every 1.4 seconds without needing a hit first.','Reaper × Flicker should work the same way, but that is a guess. No test was found.','Both balls must be level 3, and each ball can be fused only once per run.','Two balls that evolve into a new ball cannot be fused, only evolved.','Flicker × Black Hole may not work: one player tried it and saw no effect.','Collected from the wiki and player reports, not tested one by one. Strength may change between versions.']}};
 const M={};let T,lit=[];
 function build(){t=TX[L];document.documentElement.lang=L=='zh'?'zh-CN':'en';document.title=t.doc;$('ttl').textContent=t.ttl;q.placeholder=t.ph;q.setAttribute('aria-label',t.find);$('lang').textContent=t.other;$('lang').lang=L=='zh'?'en':'zh-CN';$('foot').innerHTML=t.foot;
 $('b').innerHTML=[[3,'big'],[2,'big'],[1,'']].map(([z,c])=>`<h2>${t.tn[z]}</h2><div class="g ${c}">${trees(z)}</div>`).join('')+`<h2>${t.base}</h2><div class="g base">${AX.map(k=>`<div class="t">${ic([k])}<span>${nm(k)}</span></div>`).join('')}</div>`;
 $('p').innerHTML=`<h2>${t.pn}</h2><div class="g">${trees('p',k=>O[k].id<122)}</div><h2>${t.po}</h2><div class="g">${trees('p',k=>O[k].id>122)}</div>`;
-{const x=FT[L];$('f').innerHTML=`<p>${x.i}</p>`+FU.map(([a,b,n,c,z,e])=>`<article class="fu"><h2>${nm(a)} × ${nm(b)}</h2><p>${L=='zh'?z:e}</p><div class="g">${tree(a,O[a].r[0])}<span class="mul">×</span>${tree(b,O[b].r[0])}</div><small>${x.n(n)}${L=='zh'?'。':'. '}${x.s}<a href="${SRC[c][1]}" target="_blank" rel="noopener">${SRC[c][0]}</a></small></article>`).join('')+`<h2>${x.h}</h2><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul>`}
+{const x=FT[L],tr=k=>O[k].r.length?tree(k,O[k].r[0]):`<div class="t"><span>${nm(k)}</span><div class="top">${ic([k])}</div></div>`,card=([a,b,n,c,z,e])=>`<article class="fu"><h2>${nm(a)} × ${nm(b)}</h2><p>${L=='zh'?z:e}</p><div class="g">${tr(a)}<span class="mul">×</span>${tr(b)}</div><small>${x.n(n)}${L=='zh'?'。':'. '}${x.s}${c?`<a href="${SRC[c][1]}" target="_blank" rel="noopener">${SRC[c][0]}</a>`:x.g}</small></article>`;
+$('f').innerHTML=`<p>${x.i}</p>`+FU.map(card).join('')+`<h2>${x.m}</h2>`+FM.map(([z,e,l])=>`<h3>${L=='zh'?z:e}</h3>`+l.map(card).join('')).join('')+`<h2>${x.h}</h2><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul>`}
 // 合成表
 K.forEach(k=>{if(O[k].t==1)O[k].r.forEach(r=>{if(r.length==2)r[0].forEach(a=>r[1].forEach(b=>M[a+'|'+b]=M[b+'|'+a]=k))})});
 const HB=k=>`<button data-k="${k}" title="${nm(k)}" aria-label="${nm(k)}">${img(k)}</button>`;
